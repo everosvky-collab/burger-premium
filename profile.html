@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Perfil de Usuario — Fuego Burger">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>👤 Mi Perfil — Fuego Burger</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body class="has-top-bar">
+
+  <!-- TOP COUNTDOWN BAR -->
+  <div class="top-bar-countdown" id="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-bar-left">
+        <span class="top-bar-fire">🔥</span>
+        <span class="top-bar-msg"><strong>50% DESCUENTO</strong> para consumidores fieles — Oferta por tiempo limitado</span>
+      </div>
+      <div class="top-bar-timer">
+        <div class="top-timer-unit"><span class="top-timer-num" id="top-days">00</span><span class="top-timer-label">Días</span></div>
+        <span class="top-timer-sep">:</span>
+        <div class="top-timer-unit"><span class="top-timer-num" id="top-hours">00</span><span class="top-timer-label">Horas</span></div>
+        <span class="top-timer-sep">:</span>
+        <div class="top-timer-unit"><span class="top-timer-num" id="top-minutes">00</span><span class="top-timer-label">Min</span></div>
+        <span class="top-timer-sep">:</span>
+        <div class="top-timer-unit"><span class="top-timer-num" id="top-seconds">00</span><span class="top-timer-label">Seg</span></div>
+      </div>
+      <a href="points.html" class="top-bar-cta">Ver Puntos</a>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">🔥</span>
+        <div class="logo-text">Fuego<span>Burger</span></div>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="menu.html">Menú</a>
+        <a href="points.html">Mis Puntos</a>
+        <a href="profile.html" class="active">Mi Perfil</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div class="nav-cart" onclick="toggleCart()" aria-label="Abrir carrito">
+          🛒
+          <span class="cart-count" id="cart-count" style="display:none;">0</span>
+        </div>
+        <button class="nav-toggle" onclick="toggleMobileMenu()" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PROFILE MAIN CONTAINER -->
+  <section style="min-height: 85vh; padding: 120px 0 80px; background: var(--bg-primary);">
+    <div class="container">
+      
+      <!-- Profile Header Card -->
+      <div class="fade-in" style="background: var(--gradient-card); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--card-radius); padding: 36px; margin-bottom: 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; box-shadow: var(--shadow-glow);">
+        <div style="display: flex; align-items: center; gap: 24px;">
+          <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--gradient-fire); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; box-shadow: var(--shadow-fire);">
+            👤
+          </div>
+          <div>
+            <h1 id="profile-name" style="font-family: var(--font-display); font-size: 2.2rem; margin: 0; color: var(--text-primary);">
+              Cargando Perfil...
+            </h1>
+            <p id="profile-email" style="color: var(--text-secondary); margin: 6px 0 0; font-size: 0.95rem;">
+              ...
+            </p>
+            <div style="margin-top: 10px; display: flex; align-items: center; gap: 10px;">
+              <span id="profile-tier" style="background: rgba(232, 163, 23, 0.15); border: 1px solid rgba(232, 163, 23, 0.3); color: var(--accent-mustard); font-family: var(--font-heading); font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 50px; text-transform: uppercase;">
+                Bronce 🥉
+              </span>
+              <span style="color: var(--text-muted); font-size: 0.8rem;">• Miembro Fuego Club</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <button onclick="logoutUser()" class="btn btn-secondary" style="padding: 12px 24px; font-size: 0.88rem; border-color: rgba(232, 93, 4, 0.4);">
+            🚪 Cerrar Sesión
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Stats Grid -->
+      <div class="fade-in" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 50px;">
+        <div style="background: var(--bg-card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; text-align: center;">
+          <span style="font-size: 2rem;">🪙</span>
+          <div id="stat-points" style="font-family: var(--font-display); font-size: 2.4rem; color: var(--accent-mustard); margin: 8px 0 4px;">100</div>
+          <div style="font-family: var(--font-heading); font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary);">Puntos Acumulados</div>
+        </div>
+
+        <div style="background: var(--bg-card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; text-align: center;">
+          <span style="font-size: 2rem;">🍔</span>
+          <div id="stat-orders" style="font-family: var(--font-display); font-size: 2.4rem; color: var(--accent-fire); margin: 8px 0 4px;">0</div>
+          <div style="font-family: var(--font-heading); font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary);">Pedidos Realizados</div>
+        </div>
+
+        <div style="background: var(--bg-card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; text-align: center;">
+          <span style="font-size: 2rem;">❤️</span>
+          <div id="stat-favorite" style="font-family: var(--font-display); font-size: 1.3rem; color: var(--text-primary); margin: 16px 0 4px;">La Inferno 🔥</div>
+          <div style="font-family: var(--font-heading); font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary);">Plato Preferido</div>
+        </div>
+
+        <div style="background: var(--bg-card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; text-align: center;">
+          <span style="font-size: 2rem;">🏆</span>
+          <div id="stat-tier" style="font-family: var(--font-display); font-size: 1.4rem; color: var(--accent-mustard); margin: 14px 0 4px;">Bronce 🥉</div>
+          <div style="font-family: var(--font-heading); font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary);">Nivel Actual</div>
+        </div>
+      </div>
+
+      <!-- Favorite Dish Showcase -->
+      <div class="fade-in" id="favorite-dish-section" style="background: var(--bg-card); border: 1px solid rgba(232, 93, 4, 0.2); border-radius: var(--card-radius); padding: 32px; margin-bottom: 50px;">
+        <div class="section-tag" style="margin-bottom: 8px;"><span class="tag-line"></span>Recomendado Para Ti<span class="tag-line"></span></div>
+        <h2 style="font-family: var(--font-display); font-size: 1.8rem; color: var(--text-primary); margin-bottom: 20px;">
+          ❤️ Tu Plato <span class="highlight">Favorito</span>
+        </h2>
+        <div id="favorite-dish-content" style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
+          <p style="color: var(--text-muted);">Realizando tu primer pedido aparecerá tu plato preferido aquí... 🍔</p>
+        </div>
+      </div>
+
+      <!-- Order History Section -->
+      <div class="fade-in" style="background: var(--bg-card); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--card-radius); padding: 32px;">
+        <h2 style="font-family: var(--font-display); font-size: 1.8rem; color: var(--text-primary); margin-bottom: 20px;">
+          📜 Historial de <span class="highlight">Consumo</span>
+        </h2>
+        <div id="orders-list">
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Cargando tu historial de compras de la base de datos...</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-simple">
+    <div class="container" style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+      <div class="footer-social">
+        <a href="https://www.facebook.com/profile.php?id=61592480167791" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/ever.osvky/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://x.com/EverLin64890505" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X"><i class="fab fa-x-twitter"></i></a>
+      </div>
+      <div style="font-size: 0.9rem; color: var(--text-secondary);">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=burgerprime325@gmail.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mustard); text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">✉️ burgerprime325@gmail.com</a>
+      </div>
+      <p>© 2026 <a href="index.html">FuegoBurger</a>. Todos los derechos reservados. Hecho con 🔥 y mucho amor.</p>
+    </div>
+  </footer>
+
+  <!-- CART PANEL & TOAST -->
+  <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+  <div class="cart-panel" id="cart-panel">
+    <div class="cart-header">
+      <h3>🛒 Tu Pedido</h3>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-body" id="cart-body"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span class="total-price" id="cart-total-price">$0.00</span>
+      </div>
+      <button class="btn-checkout" onclick="checkout()">💬 Pedir por WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <a href="https://wa.me/50378921832" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp">💬</a>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const userJson = localStorage.getItem('fuegoburger_user');
+      if (!userJson) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const user = JSON.parse(userJson);
+      document.getElementById('profile-name').textContent = user.name || 'Cliente';
+      document.getElementById('profile-email').textContent = user.email || '';
+      document.getElementById('profile-tier').textContent = user.tier || 'Bronce 🥉';
+      document.getElementById('stat-points').textContent = user.points ?? 100;
+      document.getElementById('stat-tier').textContent = user.tier || 'Bronce 🥉';
+
+      // Helper: find item in menuData by name
+      function findMenuItemByName(name) {
+        if (!name || typeof menuData === 'undefined') return null;
+        let found = null;
+        Object.values(menuData).forEach(cat => {
+          cat.forEach(item => {
+            if (item.name === name) found = item;
+          });
+        });
+        return found;
+      }
+
+      function renderFavoriteDish(favName) {
+        const container = document.getElementById('favorite-dish-content');
+        if (!container) return;
+        if (!favName) {
+          container.innerHTML = `<p style="color: var(--text-muted);">Realiza tu primer pedido y aquí aparecerá tu plato favorito... 🍔</p>`;
+          return;
+        }
+        const menuItem = findMenuItemByName(favName);
+        const imgSrc = menuItem ? menuItem.image : 'assets/special_burger_1.jpg';
+        const desc = menuItem ? menuItem.description : 'Tu plato más pedido en Fuego Burger.';
+        const price = menuItem ? `$${menuItem.price.toFixed(2)}` : '';
+        container.innerHTML = `
+          <img src="${imgSrc}" alt="${favName}" style="width:140px;height:140px;border-radius:16px;object-fit:cover;border:2px solid var(--accent-fire);">
+          <div style="flex:1;min-width:250px;">
+            <h3 style="font-family:var(--font-display);font-size:1.4rem;color:var(--accent-mustard);margin-bottom:6px;">${favName}</h3>
+            <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.5;margin-bottom:16px;">${desc}</p>
+            <a href="menu.html" class="btn btn-primary" style="padding:10px 24px;font-size:0.85rem;">
+              🍔 Pedir Nuevamente ${price}
+            </a>
+          </div>`;
+        document.getElementById('stat-favorite').textContent = favName;
+      }
+
+      // Fetch latest profile & points from DB
+      if (user.email) {
+        try {
+          const res = await fetch(`/api/users/${user.email}`);
+          if (res.ok) {
+            const dbUser = await res.json();
+            document.getElementById('profile-name').textContent = dbUser.name;
+            document.getElementById('profile-email').textContent = dbUser.email;
+            document.getElementById('profile-tier').textContent = dbUser.tier || 'Bronce 🥉';
+            document.getElementById('stat-points').textContent = dbUser.points ?? 0;
+            document.getElementById('stat-tier').textContent = dbUser.tier || 'Bronce 🥉';
+            localStorage.setItem('fuegoburger_user', JSON.stringify(dbUser));
+            renderFavoriteDish(dbUser.favorite_item);
+          }
+        } catch (e) {
+          renderFavoriteDish(user.favorite_item || null);
+        }
+
+        // Fetch Order History from DB
+        try {
+          const res = await fetch(`/api/orders/user/${user.email}`);
+          const container = document.getElementById('orders-list');
+          if (res.ok) {
+            const orders = await res.json();
+            document.getElementById('stat-orders').textContent = orders.length;
+
+            if (orders.length === 0) {
+              container.innerHTML = `
+                <div style="text-align: center; padding: 30px; color: var(--text-muted);">
+                  <span style="font-size: 2.5rem; display: block; margin-bottom: 10px;">🍔</span>
+                  <p>Aún no has realizado pedidos registrados.</p>
+                  <a href="menu.html" class="btn btn-primary" style="margin-top: 10px; padding: 10px 24px;">!¡Explorar el Menú!</a>
+                </div>`;
+            } else {
+              container.innerHTML = orders.map(o => {
+                let itemsList = '';
+                let ptsGanados = 0;
+                try {
+                  const items = typeof o.items === 'string' ? JSON.parse(o.items) : o.items;
+                  itemsList = items.map(i => `${i.name} (x${i.qty})`).join(', ');
+                  ptsGanados = Math.floor(parseFloat(o.total_price) || 0);
+                } catch(e) { itemsList = 'Pedido variado'; }
+
+                const dateStr = new Date(o.created_at).toLocaleDateString('es-ES', {
+                  day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                });
+
+                return `
+                  <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;">
+                      <div>
+                        <div style="font-family: var(--font-heading); font-size: 0.95rem; font-weight: 700; color: var(--accent-mustard);">
+                          Pedido #${o.id} &bull; ${dateStr}
+                        </div>
+                        <div style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 6px;">
+                          🛒 ${itemsList}
+                        </div>
+                      </div>
+                      <div style="text-align: right;">
+                        <div style="font-family: var(--font-display); font-size: 1.3rem; color: var(--accent-fire); font-weight: 700;">
+                          $${parseFloat(o.total_price).toFixed(2)}
+                        </div>
+                        <div style="margin-top: 4px; display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap;">
+                          <span style="background: rgba(87, 204, 153, 0.15); color: #57cc99; border: 1px solid rgba(87, 204, 153, 0.3); font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; text-transform: uppercase;">
+                            ${o.status || 'Completado'}
+                          </span>
+                          <span style="background: rgba(232, 163, 23, 0.15); color: var(--accent-mustard); border: 1px solid rgba(232, 163, 23, 0.3); font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px;">
+                            +${ptsGanados} pts
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('');
+            }
+          }
+        } catch (e) {}
+      } else {
+        renderFavoriteDish(user.favorite_item || null);
+      }
+    });
+  </script>
+</body>
+</html>

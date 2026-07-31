@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Fuego Burger — Las hamburguesas artesanales más deliciosas. Carne Angus de primera, ingredientes frescos y sabores que encenderán tu paladar. Pide online ahora.">
+  <meta name="keywords" content="hamburguesas, burgers, artesanal, carne angus, pedidos online, comida rápida gourmet">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>🍔 Fuego Burger — El Arte de la Hamburguesa Perfecta</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+
+<body class="has-top-bar">
+
+  <!-- ============================================
+       TOP COUNTDOWN BAR (visible en TODAS las páginas)
+       ============================================ -->
+  <div class="top-bar-countdown" id="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-bar-left">
+        <span class="top-bar-fire">🔥</span>
+        <span class="top-bar-msg"><strong>50% DESCUENTO</strong> para consumidores fieles — Oferta por tiempo
+          limitado</span>
+      </div>
+      <div class="top-bar-timer">
+        <div class="top-timer-unit">
+          <span class="top-timer-num" id="top-days">00</span>
+          <span class="top-timer-label">Días</span>
+        </div>
+        <span class="top-timer-sep">:</span>
+        <div class="top-timer-unit">
+          <span class="top-timer-num" id="top-hours">00</span>
+          <span class="top-timer-label">Horas</span>
+        </div>
+        <span class="top-timer-sep">:</span>
+        <div class="top-timer-unit">
+          <span class="top-timer-num" id="top-minutes">00</span>
+          <span class="top-timer-label">Min</span>
+        </div>
+        <span class="top-timer-sep">:</span>
+        <div class="top-timer-unit">
+          <span class="top-timer-num" id="top-seconds">00</span>
+          <span class="top-timer-label">Seg</span>
+        </div>
+      </div>
+      <a href="login.html" class="top-bar-cta">¡Reclamar 50%!</a>
+    </div>
+  </div>
+
+  <!-- ============================================
+       NAVIGATION BAR
+       ============================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">🔥</span>
+        <div class="logo-text">Burger<span>Prime</span></div>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html" class="active">Inicio</a>
+        <a href="menu.html">Menú</a>
+        <a href="points.html">Mis Puntos</a>
+        <a href="login.html">Mi Cuenta</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div class="nav-cart" onclick="toggleCart()" aria-label="Abrir carrito">
+          🛒
+          <span class="cart-count" id="cart-count" style="display:none;">0</span>
+        </div>
+        <button class="nav-toggle" onclick="toggleMobileMenu()" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       HERO SECTION
+       ============================================ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="assets/hero_burger.jpg" alt="Hamburguesa artesanal a la parrilla">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">🔥 Desde 2018 — Fuego en cada bocado</div>
+      <h1 class="hero-title">
+        El Arte de la<br><span class="highlight">Hamburguesa Perfecta</span>
+      </h1>
+      <p class="hero-slogan">
+        100% Carne de Res Angus · Pan brioche artesanal horneado del día · Ingredientes locales frescos · Cero
+        arrepentimientos.
+      </p>
+      <div class="hero-buttons">
+        <a href="menu.html" class="btn btn-primary">🍔 Ver Menú</a>
+        <button class="btn btn-secondary" onclick="toggleCart()">🛒 ¡Pide Online!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ① COUNTDOWN — JUSTO DESPUÉS DEL HERO
+          (visible sin hacer scroll)
+       ============================================ -->
+  <section class="countdown-section" id="countdown-section">
+    <div class="countdown-bg-overlay"></div>
+    <div class="container" style="position:relative;z-index:2;">
+      <div class="countdown-content fade-in">
+
+        <!-- Contador grande — ARRIBA -->
+        <div class="countdown-timer-big">
+          <div class="cdb-unit">
+            <div class="cdb-box"><span id="cd-days">03</span></div>
+            <span class="cdb-label">Días</span>
+          </div>
+          <div class="cdb-sep">:</div>
+          <div class="cdb-unit">
+            <div class="cdb-box"><span id="cd-hours">12</span></div>
+            <span class="cdb-label">Horas</span>
+          </div>
+          <div class="cdb-sep">:</div>
+          <div class="cdb-unit">
+            <div class="cdb-box"><span id="cd-minutes">45</span></div>
+            <span class="cdb-label">Minutos</span>
+          </div>
+          <div class="cdb-sep">:</div>
+          <div class="cdb-unit">
+            <div class="cdb-box"><span id="cd-seconds">30</span></div>
+            <span class="cdb-label">Segundos</span>
+          </div>
+        </div>
+
+        <!-- Encabezado — DEBAJO del contador -->
+        <div class="countdown-badge-top">⏳ OFERTA EXCLUSIVA PARA CLIENTES FIELES</div>
+        <h2 class="countdown-title">🔥 50% de Descuento</h2>
+        <p class="countdown-subtitle">
+          Regístrate hoy, acumula puntos y reclama tu descuento antes de que expire.<br>
+          <strong>¡Esta oferta no se repetirá!</strong>
+        </p>
+        <div class="countdown-actions">
+          <a href="login.html" class="btn btn-primary countdown-btn">🎁 Reclamar Mi 50% AHORA</a>
+          <a href="points.html" class="btn btn-secondary countdown-btn">🏆 Ver Programa de Puntos</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ② MENU PREVIEW
+       ============================================ -->
+  <section id="menu" style="padding:100px 0; background:var(--bg-primary);">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag"><span class="tag-line"></span>Nuestro Menú<span class="tag-line"></span></div>
+        <h2 class="section-title">Sabores que <span class="highlight">Encienden</span></h2>
+        <p class="section-subtitle">Cada hamburguesa es una obra de arte. Ingredientes premium, carne madurada y
+          combinaciones únicas.</p>
+      </div>
+      <div class="menu-grid fade-in" id="menu-grid"></div>
+      <div style="text-align:center; margin-top:50px;" class="fade-in">
+        <a href="menu.html" class="btn btn-primary" style="font-size:1rem; padding:18px 48px;">
+          🍽️ Ver Menú Completo
+        </a>
+        <p style="margin-top:16px; color:var(--text-muted); font-size:0.88rem;">+14 opciones artesanales te esperan</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ③ VIDEO SECTION — debajo del menú (sin campo de URL)
+       ============================================ -->
+  <section id="video-section" class="video-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag"><span class="tag-line"></span>En La Cocina<span class="tag-line"></span></div>
+        <h2 class="section-title">Mira Cómo <span class="highlight">Lo Hacemos</span></h2>
+        <p class="section-subtitle">
+          Fuego real, carne de primera y técnicas artesanales. Sumérgete en el proceso que hace únicas a nuestras
+          hamburguesas.
+        </p>
+      </div>
+      <div class="video-wrapper fade-in">
+        <div class="video-frame">
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/Jz0xATKgtLE?si=3-2gsAhLhNzyQq3s"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ④ NUESTRA PASIÓN
+       ============================================ -->
+  <section id="passion">
+    <div class="container">
+      <div class="passion-grid">
+        <div class="passion-image fade-in-left">
+          <img src="assets/special_burger_1.jpg" alt="Chef preparando hamburguesas">
+          <span class="passion-overlay-text">Pasión en cada detalle</span>
+        </div>
+        <div class="passion-content fade-in-right">
+          <div class="section-tag"><span class="tag-line"></span>Nuestra Historia</div>
+          <h2 class="section-title">Fuego, Pasión y<br><span class="highlight">Sabor Artesanal</span></h2>
+          <p>Nacimos en 2018 con una misión simple: revolucionar la hamburguesa. No somos fast food. Somos slow craft.
+            Cada ingrediente es seleccionado a mano, nuestra carne es madurada 21 días, y el pan brioche se hornea
+            fresco cada mañana.</p>
+          <p>Creemos que una hamburguesa extraordinaria nace del respeto por los ingredientes y del fuego que ponemos en
+            cada preparación. Desde la granja a tu mesa, sin atajos.</p>
+          <div class="passion-features">
+            <div class="passion-feature"><span class="feature-icon">🥩</span>
+              <div class="feature-text">
+                <h4>Carne Madurada</h4>
+                <p>21 días de maduración para máximo sabor.</p>
+              </div>
+            </div>
+            <div class="passion-feature"><span class="feature-icon">🍞</span>
+              <div class="feature-text">
+                <h4>Pan del Día</h4>
+                <p>Brioche artesanal horneado fresco cada mañana.</p>
+              </div>
+            </div>
+            <div class="passion-feature"><span class="feature-icon">🌿</span>
+              <div class="feature-text">
+                <h4>Ingredientes Locales</h4>
+                <p>Vegetales frescos de granjas orgánicas.</p>
+              </div>
+            </div>
+            <div class="passion-feature"><span class="feature-icon">👨‍🍳</span>
+              <div class="feature-text">
+                <h4>Chefs Expertos</h4>
+                <p>Equipo con +10 años de experiencia.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ⑤ TESTIMONIALS
+       ============================================ -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag"><span class="tag-line"></span>Reseñas<span class="tag-line"></span></div>
+        <h2 class="section-title">Lo que Dicen <span class="highlight">Nuestros Fans</span></h2>
+        <p class="section-subtitle">Miles de paladares satisfechos nos respaldan.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Sin exagerar, la mejor hamburguesa que he probado en mi vida. La Doble Smash
+            Bestia es adictiva. ¡Perfección absoluta!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MC</div>
+            <div class="testimonial-info">
+              <h4>María C.</h4>
+              <p>Google Reviews · ⭐ 5.0</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in" style="transition-delay:0.15s">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"El ambiente es brutal y la comida más. Pedí La Inferno y las papas rústicas — una
+            explosión de sabor. ¡10/10!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">JR</div>
+            <div class="testimonial-info">
+              <h4>Juan R.</h4>
+              <p>TripAdvisor · ⭐ 5.0</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in" style="transition-delay:0.3s">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Soy vegana y la Green Power Burger me voló la mente. El guacamole y el
+            chipotle... ¡wow! La mejor de la ciudad."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AL</div>
+            <div class="testimonial-info">
+              <h4>Ana L.</h4>
+              <p>Instagram · @ana_foodie</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ⑥ FOOTER
+       ============================================ -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand fade-in">
+          <div class="footer-logo">🔥 Fuego<span>Burger</span></div>
+          <p>El arte de hacer la hamburguesa perfecta. Carne madurada, pan del día e ingredientes frescos. Desde 2018.
+          </p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/profile.php?id=61592480167791" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/ever.osvky/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://x.com/EverLin64890505" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col fade-in" style="transition-delay:0.1s">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="menu.html">Menú Completo</a></li>
+            <li><a href="points.html">Mis Puntos</a></li>
+            <li><a href="login.html">Mi Cuenta</a></li>
+          </ul>
+        </div>
+        <div class="footer-col fade-in" style="transition-delay:0.2s">
+          <h4>Horarios</h4>
+          <ul>
+            <li><span>🕐 Lun - Jue: 12:00 - 22:00</span></li>
+            <li><span>🕐 Vie - Sáb: 12:00 - 00:00</span></li>
+            <li><span>🕐 Dom: 12:00 - 21:00</span></li>
+            <li><span style="color:#57cc99;font-weight:600;">✅ Abierto ahora</span></li>
+          </ul>
+        </div>
+        <div class="footer-col fade-in" style="transition-delay:0.3s">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="https://maps.google.com" target="_blank"><span class="footer-icon">📍</span> Av. Principal
+                #123</a></li>
+            <li><a href="tel:+50378921832"><span class="footer-icon">📞</span> +503 7892 1832</a></li>
+            <li><a href="https://wa.me/50378921832" target="_blank"><span class="footer-icon">💬</span> WhatsApp
+                Business</a></li>
+            <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=burgerprime325@gmail.com" target="_blank" rel="noopener noreferrer"><span class="footer-icon">✉️</span> burgerprime325@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 <a href="#">FuegoBurger</a>. Todos los derechos reservados. Hecho con 🔥 y mucho amor.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART PANEL -->
+  <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+  <div class="cart-panel" id="cart-panel">
+    <div class="cart-header">
+      <h3>🛒 Tu Pedido</h3>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-body" id="cart-body">
+      <div class="cart-empty">
+        <span class="empty-icon">🛒</span>
+        <p>Tu carrito está vacío</p>
+        <p style="font-size:0.8rem;color:#6b6b6b;">Agrega algo del menú</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span class="total-price" id="cart-total-price">$0.00</span>
+      </div>
+      <button class="btn-checkout" onclick="checkout()">💬 Pedir por WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <a href="https://wa.me/50378921832" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp">💬</a>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

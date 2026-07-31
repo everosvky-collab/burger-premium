@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍔 Menú - Burguer Prime</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="has-top-bar">
+
+    <!-- Top Header Countdown Banner -->
+    <div class="top-bar-countdown">
+        <div class="top-bar-text">
+            <span>🔥 <strong>50% DESCUENTO</strong> para consumidores fieles | Oferta expira en:</span>
+            <span class="top-timer-box" id="top-countdown-text">02d 14h 45m 30s</span>
+        </div>
+        <a href="login.html" class="btn-top-claim">Reclamar 50%</a>
+    </div>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo-wrapper">
+                <a href="index.html" class="nav-logo">
+                    <span class="logo-icon">👑</span>
+                    <div class="logo-text">Burguer<span>Prime</span></div>
+                </a>
+                <div class="nav-countdown-badge" title="50% Descuento Activo">
+                    <span class="badge-tag">🔥 50% OFF</span>
+                    <span class="badge-timer"><span id="nav-countdown-days">02</span>d <span id="nav-countdown-hours">14</span>h <span id="nav-countdown-minutes">45</span>m <span id="nav-countdown-seconds">30</span>s</span>
+                </div>
+            </div>
+
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="menu.html" class="active">Menú</a>
+                <a href="points.html">Mis Puntos</a>
+                <a href="login.html">Mi Cuenta</a>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div class="nav-cart" onclick="toggleCart()" aria-label="Abrir carrito de compras">
+                    🛒
+                    <span class="cart-count" id="cart-count" style="display: none;">0</span>
+                </div>
+
+                <button class="nav-toggle" onclick="toggleMobileMenu()" aria-label="Abrir Menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header Hero Banner -->
+    <section class="hero hero-menu" style="background: linear-gradient(rgba(10, 10, 10, 0.75), rgba(10, 10, 10, 0.95)), url('assets/hero_burger.jpg') center/cover no-repeat; padding: 120px 20px 60px; text-align: center;">
+        <div class="container fade-in">
+            <span class="section-tag">SABOR ARTESANAL</span>
+            <h1 class="section-title" style="font-size: 3rem; margin-top: 10px;">Nuestro Menú</h1>
+            <p class="section-subtitle" style="max-width: 600px; margin: 10px auto 0; font-size: 1.1rem; color: #ccc;">
+                Explora nuestras deliciosas opciones creadas con ingredientes 100% frescos y el toque ahumado perfecto.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content Section: Menu & Filters -->
+    <main class="container" style="padding: 40px 20px 80px;">
+
+        <!-- Category Filter Tabs -->
+        <div class="menu-categories" style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 40px;">
+            <button class="category-tab active" data-category="todos">Todos</button>
+            <button class="category-tab" data-category="especiales">🔥 Especiales</button>
+            <button class="category-tab" data-category="clasicas">🧀 Clásicas</button>
+            <button class="category-tab" data-category="veganas">🌱 Veganas</button>
+            <button class="category-tab" data-category="sides">🍟 Sides</button>
+            <button class="category-tab" data-category="bebidas">🥤 Bebidas</button>
+        </div>
+
+        <!-- Menu Grid Container (JS rendered) -->
+        <div class="menu-grid" id="menu-grid">
+            <!-- Dynamic product cards will be rendered here via app.js -->
+        </div>
+
+    </main>
+
+    <!-- YouTube Video Section -->
+    <section id="video" style="background-color: #121212; padding: 70px 20px; text-align: center; border-top: 1px solid #222; border-bottom: 1px solid #222;">
+        <div class="container fade-in">
+            <div class="section-header" style="margin-bottom: 30px;">
+                <span class="section-tag">EN LA COCINA</span>
+                <h2 class="section-title">Mira Cómo Preparamos Tu Hamburguesa</h2>
+                <p class="section-subtitle" style="max-width: 600px; margin: 10px auto 0; color: #aaa;">
+                    Pasión, fuego y la mejor carne seleccionada. Conoce el proceso detrás de la experiencia Fuego Burger.
+                </p>
+            </div>
+
+            <div class="video-responsive-wrapper" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 900px; margin: 0 auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); background: #000;">
+                <iframe 
+                    src="https://www.youtube.com/embed/Jz0xATKgtLE?rel=0&modestbranding=1" 
+                    title="Preparación Fuego Burger" 
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown Banner Section -->
+    <section id="countdown-banner" style="background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%); border-top: 2px solid #e85d04; padding: 60px 20px; text-align: center;">
+        <div class="container fade-in">
+            <h2 style="font-family: 'Oswald', sans-serif; font-size: 2.2rem; color: #fff; margin-bottom: 15px; text-transform: uppercase;">
+                🔥 50% DESCUENTO para clientes fieles
+            </h2>
+            <p style="color: #bbb; margin-bottom: 30px; font-size: 1rem;">
+                ¡Regístrate o inicia sesión hoy y obtén una oferta exclusiva por tiempo limitado!
+            </p>
+
+            <div class="countdown-container" style="display: flex; justify-content: center; gap: 15px; margin-bottom: 35px; flex-wrap: wrap;">
+                <div class="countdown-box" style="background: #1a1a1a; border: 1px solid #333; border-top: 3px solid #e8a317; padding: 15px 20px; border-radius: 8px; min-width: 85px;">
+                    <span id="countdown-days" style="display: block; font-family: 'Oswald', sans-serif; font-size: 2.2rem; font-weight: 700; color: #e8a317;">00</span>
+                    <span style="font-size: 0.8rem; text-transform: uppercase; color: #888; font-weight: 600;">Días</span>
+                </div>
+                <div class="countdown-box" style="background: #1a1a1a; border: 1px solid #333; border-top: 3px solid #e85d04; padding: 15px 20px; border-radius: 8px; min-width: 85px;">
+                    <span id="countdown-hours" style="display: block; font-family: 'Oswald', sans-serif; font-size: 2.2rem; font-weight: 700; color: #e85d04;">00</span>
+                    <span style="font-size: 0.8rem; text-transform: uppercase; color: #888; font-weight: 600;">Horas</span>
+                </div>
+                <div class="countdown-box" style="background: #1a1a1a; border: 1px solid #333; border-top: 3px solid #e8a317; padding: 15px 20px; border-radius: 8px; min-width: 85px;">
+                    <span id="countdown-minutes" style="display: block; font-family: 'Oswald', sans-serif; font-size: 2.2rem; font-weight: 700; color: #e8a317;">00</span>
+                    <span style="font-size: 0.8rem; text-transform: uppercase; color: #888; font-weight: 600;">Min</span>
+                </div>
+                <div class="countdown-box" style="background: #1a1a1a; border: 1px solid #333; border-top: 3px solid #e85d04; padding: 15px 20px; border-radius: 8px; min-width: 85px;">
+                    <span id="countdown-seconds" style="display: block; font-family: 'Oswald', sans-serif; font-size: 2.2rem; font-weight: 700; color: #e85d04;">00</span>
+                    <span style="font-size: 0.8rem; text-transform: uppercase; color: #888; font-weight: 600;">Seg</span>
+                </div>
+            </div>
+
+            <a href="login.html" class="btn btn-primary" style="padding: 14px 32px; font-size: 1rem; font-weight: 700; text-transform: uppercase; text-decoration: none; display: inline-block;">
+                Reclamar mi 50% de Descuento
+            </a>
+        </div>
+    </section>
+
+    <!-- Slide-in Cart Panel & Overlay -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    
+    <aside class="cart-panel" id="cart-panel">
+        <div class="cart-header" style="display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid #222;">
+            <h3 style="font-family: 'Oswald', sans-serif; font-size: 1.5rem; margin: 0; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-shopping-bag" style="color: #e85d04;"></i> Tu Carrito
+            </h3>
+            <button onclick="toggleCart()" style="background: none; border: none; color: #888; font-size: 1.5rem; cursor: pointer; padding: 5px;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="cart-body" id="cart-body" style="padding: 20px; flex-grow: 1; overflow-y: auto;">
+            <!-- Dynamic cart items will be rendered here via app.js -->
+        </div>
+
+        <div class="cart-footer" style="padding: 20px; border-top: 1px solid #222; background: #151515;">
+            <div class="cart-total" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-weight: 700; font-size: 1.2rem;">
+                <span>Total:</span>
+                <span id="cart-total-price" style="color: #e8a317;">$0.00</span>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">
+                💬 Pedir por WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast Notification Container -->
+    <div class="toast" id="toast"></div>
+
+    <!-- WhatsApp Floating Action Button -->
+    <a href="https://wa.me/50378921832?text=Hola,%20quisiera%20hacer%20un%20pedido%20en%20Fuego%20Burger" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="footer">
+        <div class="container footer-bottom" style="text-align: center; padding: 30px 20px; border-top: 1px solid #222; color: #666; font-size: 0.9rem; display: flex; flex-direction: column; align-items: center; gap: 15px;">
+            <div class="footer-social">
+                <a href="https://www.facebook.com/profile.php?id=61592480167791" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/ever.osvky/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://x.com/EverLin64890505" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X"><i class="fab fa-x-twitter"></i></a>
+            </div>
+            <div style="font-size: 0.9rem; color: #aaa;">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=burgerprime325@gmail.com" target="_blank" rel="noopener noreferrer" style="color: #e8a317; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">✉️ burgerprime325@gmail.com</a>
+            </div>
+            <p>&copy; 2026 Fuego Burger. Todos los derechos reservados. El sabor que enciende tus sentidos.</p>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript Application Logic -->
+    <script src="app.js"></script>
+
+</body>
+</html>
